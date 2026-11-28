@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Bus } from 'lucide-react';
+import { Menu, X, Bus, LogIn } from 'lucide-react';
 import { gsap } from 'gsap';
+
+// The wayAt admin console's sign-in (schools, fleets, the wayAt team). Set VITE_ADMIN_URL for a
+// deployed site; locally it's the admin app on :5173.
+const ADMIN_LOGIN_URL = import.meta.env.VITE_ADMIN_URL || 'http://localhost:5173/login';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -64,6 +68,13 @@ export default function Header() {
             <button onClick={() => scrollToSection('contact')} className="text-white hover:text-[#FFD500] transition-colors">
               Contact
             </button>
+            <a
+              href={ADMIN_LOGIN_URL}
+              className="flex items-center gap-2 px-5 py-2 border border-white/25 text-white font-semibold rounded-lg hover:border-[#FFD500] hover:text-[#FFD500] transition-colors"
+            >
+              <LogIn className="w-4 h-4" />
+              Log in
+            </a>
             <button
               onClick={() => scrollToSection('pricing')}
               className="px-6 py-2 bg-[#FFD500] text-[#0E0E0E] font-semibold rounded-lg hover:glow-yellow-intense transition-all duration-300"
@@ -97,6 +108,13 @@ export default function Header() {
             <button onClick={() => scrollToSection('contact')} className="block w-full text-left text-white hover:text-[#FFD500] transition-colors">
               Contact
             </button>
+            <a
+              href={ADMIN_LOGIN_URL}
+              className="flex w-full items-center justify-center gap-2 px-6 py-2 border border-white/25 text-white font-semibold rounded-lg"
+            >
+              <LogIn className="w-4 h-4" />
+              Log in
+            </a>
             <button
               onClick={() => scrollToSection('pricing')}
               className="w-full px-6 py-2 bg-[#FFD500] text-[#0E0E0E] font-semibold rounded-lg"
